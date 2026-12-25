@@ -12,6 +12,7 @@ class NaiveBayesClassifier:
     def __init__(self):
         self.message_counts = Counter()
         self.word_counts = {}
+        self.word_totals = {}
         self.vocabulary = set()
 
     def fit(self, messages, labels):
@@ -26,10 +27,13 @@ class NaiveBayesClassifier:
             self.word_counts[label].update(words)
             self.vocabulary.update(words)
 
+        for label, counts in self.word_counts.items():
+            self.word_totals[label] = counts.total()
+
     def word_probability(self, word, label):
         """Return P(word | label) with Laplace (add-one) smoothing."""
         count = self.word_counts[label][word] + 1
-        total = self.word_counts[label].total() + len(self.vocabulary)
+        total = self.word_totals[label] + len(self.vocabulary)
         return count / total
 
     def label_score(self, message, label):
