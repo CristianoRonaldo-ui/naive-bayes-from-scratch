@@ -25,6 +25,12 @@ class NaiveBayesClassifier:
             self.word_counts[label].update(words)
             self.vocabulary.update(words)
 
+    def word_probability(self, word, label):
+        """Return P(word | label) with Laplace (add-one) smoothing."""
+        count = self.word_counts[label][word] + 1
+        total = self.word_counts[label].total() + len(self.vocabulary)
+        return count / total
+
 
 if __name__ == "__main__":
     messages = [
@@ -43,3 +49,5 @@ if __name__ == "__main__":
     print("Spam bag:", dict(model.word_counts["spam"]))
     print("Ham bag:", dict(model.word_counts["ham"]))
     print("Vocabulary size:", len(model.vocabulary))
+    print("me | spam:", model.word_probability("me", "spam"))
+    print("me | ham:", model.word_probability("me", "ham"))
