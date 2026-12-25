@@ -1,5 +1,6 @@
 """Multinomial Naive Bayes text classifier, written from scratch."""
 
+import math
 from collections import Counter
 
 from tokenizer import tokenize
@@ -31,6 +32,21 @@ class NaiveBayesClassifier:
         total = self.word_counts[label].total() + len(self.vocabulary)
         return count / total
 
+    def label_score(self, message, label):
+        """Return the log score of a label for this message."""
+        total_messages = self.message_counts.total()
+        score = math.log(self.message_counts[label] / total_messages)
+
+        for word in tokenize(message):
+            if word in self.vocabulary:
+                score += math.log(self.word_probability(word, label))
+
+        return score
+
+    def predict(self, message):
+        """Return the label with the highest score."""
+        return max(self.word_counts, key=lambda label: self.label_score(message, label))
+
 
 if __name__ == "__main__":
     messages = [
@@ -51,3 +67,8 @@ if __name__ == "__main__":
     print("Vocabulary size:", len(model.vocabulary))
     print("me | spam:", model.word_probability("me", "spam"))
     print("me | ham:", model.word_probability("me", "ham"))
+    for text in ["free call", "free call me"]:
+        print(text)
+        print("  spam score:", model.label_score(text, "spam"))
+        print("  ham score:", model.label_score(text, "ham"))
+        print("  prediction:", model.predict(text))
