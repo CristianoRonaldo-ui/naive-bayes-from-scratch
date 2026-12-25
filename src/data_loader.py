@@ -1,5 +1,7 @@
 """Load the SMS Spam Collection dataset from a TSV file."""
 
+import random
+
 
 def load_messages(path):
     """Read a TSV file and return two lists: messages and labels."""
@@ -31,6 +33,25 @@ def remove_duplicates(messages, labels):
     return unique_messages, unique_labels
 
 
+def split_data(messages, labels, test_ratio=0.2, seed=42):
+    """Split into train and test sets, keeping the same label ratio in both."""
+    rng = random.Random(seed)
+    train_messages, train_labels = [], []
+    test_messages, test_labels = [], []
+
+    for label in sorted(set(labels)):
+        group = [m for m, l in zip(messages, labels) if l == label]
+        rng.shuffle(group)
+        test_size = round(len(group) * test_ratio)
+
+        test_messages += group[:test_size]
+        test_labels += [label] * test_size
+        train_messages += group[test_size:]
+        train_labels += [label] * (len(group) - test_size)
+
+    return train_messages, train_labels, test_messages, test_labels
+
+
 if __name__ == "__main__":
     messages, labels = load_messages("data/sms.tsv")
     print("Before:", len(messages))
@@ -39,3 +60,6 @@ if __name__ == "__main__":
     print("After:", len(messages))
     print("Ham:", labels.count("ham"))
     print("Spam:", labels.count("spam"))
+    train_messages, train_labels, test_messages, test_labels = split_data(messages, labels)
+    print("Train:", len(train_messages), "- spam:", train_labels.count("spam"))
+    print("Test:", len(test_messages), "- spam:", test_labels.count("spam"))
