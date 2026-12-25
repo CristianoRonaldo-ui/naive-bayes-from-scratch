@@ -50,16 +50,3 @@ def split_data(messages, labels, test_ratio=0.2, seed=42):
         train_labels += [label] * (len(group) - test_size)
 
     return train_messages, train_labels, test_messages, test_labels
-
-
-if __name__ == "__main__":
-    messages, labels = load_messages("data/sms.tsv")
-    print("Before:", len(messages))
-
-    messages, labels = remove_duplicates(messages, labels)
-    print("After:", len(messages))
-    print("Ham:", labels.count("ham"))
-    print("Spam:", labels.count("spam"))
-    train_messages, train_labels, test_messages, test_labels = split_data(messages, labels)
-    print("Train:", len(train_messages), "- spam:", train_labels.count("spam"))
-    print("Test:", len(test_messages), "- spam:", test_labels.count("spam"))

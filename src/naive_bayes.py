@@ -50,29 +50,3 @@ class NaiveBayesClassifier:
     def predict(self, message):
         """Return the label with the highest score."""
         return max(self.word_counts, key=lambda label: self.label_score(message, label))
-
-
-if __name__ == "__main__":
-    messages = [
-        "win free prize",
-        "free call",
-        "call me later",
-        "see you later",
-        "free now call me",
-    ]
-    labels = ["spam", "spam", "ham", "ham", "ham"]
-
-    model = NaiveBayesClassifier()
-    model.fit(messages, labels)
-
-    print("Messages:", dict(model.message_counts))
-    print("Spam bag:", dict(model.word_counts["spam"]))
-    print("Ham bag:", dict(model.word_counts["ham"]))
-    print("Vocabulary size:", len(model.vocabulary))
-    print("me | spam:", model.word_probability("me", "spam"))
-    print("me | ham:", model.word_probability("me", "ham"))
-    for text in ["free call", "free call me"]:
-        print(text)
-        print("  spam score:", model.label_score(text, "spam"))
-        print("  ham score:", model.label_score(text, "ham"))
-        print("  prediction:", model.predict(text))

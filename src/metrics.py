@@ -28,11 +28,3 @@ def evaluate(actual, predicted, positive="spam"):
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
 
     return {"accuracy": accuracy, "precision": precision, "recall": recall, "f1": f1}
-
-
-if __name__ == "__main__":
-    actual = ["spam", "spam", "spam", "spam", "ham", "ham", "ham", "ham", "ham", "ham"]
-    predicted = ["spam", "spam", "spam", "ham", "spam", "ham", "ham", "ham", "ham", "ham"]
-
-    print("tp, fp, fn, tn:", confusion_counts(actual, predicted))
-    print(evaluate(actual, predicted))
